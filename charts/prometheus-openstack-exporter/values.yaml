@@ -471,18 +471,6 @@ promethuesRules:
           is being reported as down. This can affect compute operations so it must be resolved
           as quickly as possible.
 
-    - alert: NovaAgentDisabled
-      for: 1h
-      expr: openstack_nova_agent_state{adminState!="enabled"}
-      labels:
-        severity: warning
-      annotations:
-        summary: "`{{`{{$labels.hostname}}`}}` `{{`{{$labels.exported_service}}`}}` disabled"
-        description: >
-          The service `{{`{{$labels.exported_service}}`}}` running on `{{`{{$labels.hostname}}`}}`
-          has been disabled for 60 minutes. This can affect compute operations so it must be resolved
-          as quickly as possible.
-
     - alert: NovaInstanceInError
       for: 10m
       expr: openstack_nova_server_status{status="ERROR"}
