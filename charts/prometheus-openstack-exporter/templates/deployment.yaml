@@ -46,6 +46,10 @@ spec:
       - name: openstack-config
         secret:
           secretName: openstack-config
+    {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+{{ toYaml . | indent 8 }}
+    {{- end }}
     {{- with .Values.hostAliases }}
       hostAliases:
 {{ toYaml . | indent 8 }}
