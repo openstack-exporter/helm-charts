@@ -11,6 +11,11 @@ image:
   tag: 1.6.0
   pullPolicy: Always
 
+# imagePullSecrets:
+#   - name: my-registry-secret
+
+imagePullSecrets: []
+
 serviceMonitor:
   interval: 1m
   scrapeTimeout: 30s
